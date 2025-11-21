@@ -1,0 +1,160 @@
+{
+  "info": {
+    "name": "Movies & Directors API",
+    "_postman_id": "abcd1234-5678-90ef-ghij-klmnopqrstuv",
+    "description": "Collection untuk menguji CRUD Movies dan Directors",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Movies",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/movies",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["movies"]
+        }
+      }
+    },
+    {
+      "name": "Get Movie by ID (Success)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/movies/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["movies", "1"]
+        }
+      }
+    },
+    {
+      "name": "Get Movie by ID (Not Found)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/movies/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["movies", "999"]
+        }
+      }
+    },
+    {
+      "name": "Create Movie (Success)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Dunkirk\",\n  \"director\": \"Christopher Nolan\",\n  \"year\": 2017\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/movies",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["movies"]
+        }
+      }
+    },
+    {
+      "name": "Create Movie (Fail - Incomplete Data)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Tenet\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/movies",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["movies"]
+        }
+      }
+    },
+    {
+      "name": "Get All Directors",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/directors",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["directors"]
+        }
+      }
+    },
+    {
+      "name": "Get Director by ID (Success)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/directors/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["directors", "1"]
+        }
+      }
+    },
+    {
+      "name": "Get Director by ID (Not Found)",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/directors/999",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["directors", "999"]
+        }
+      }
+    },
+    {
+      "name": "Create Director (Success)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Steven Spielberg\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/directors",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["directors"]
+        }
+      }
+    },
+    {
+      "name": "Create Director (Fail - Incomplete Data)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{ }"
+        },
+        "url": {
+          "raw": "http://localhost:3000/directors",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["directors"]
+        }
+      }
+    }
+  ]
+}
